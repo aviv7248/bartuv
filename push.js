@@ -49,6 +49,13 @@
     var host = "";
     try { host = new URL(e.origin).hostname; } catch (x) {}
     if (!/\.googleusercontent\.com$/.test(host)) return;
+    // רק הודעות שמגיעות מתוך האפליקציה שבמסגרת שלנו
+    var frame = document.getElementById("app"), w = e.source, ok = false;
+    for (var i = 0; i < 6 && w; i++) {
+      if (frame && w === frame.contentWindow) { ok = true; break; }
+      try { if (w === w.parent) break; w = w.parent; } catch (x) { break; }
+    }
+    if (!ok) return;
     var d = e.data;
     if (d && d.bartuv === "reload") { location.reload(); return; } // גרסה חדשה של האפליקציה
     if (!d || d.bartuv !== "login") return;
