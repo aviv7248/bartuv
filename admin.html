@@ -2,6 +2,7 @@
 <html lang="he" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>BAR TUV מנהל</title>
+<link rel="preconnect" href="https://script.google.com"><link rel="preconnect" href="https://script.googleusercontent.com">
 <link rel="apple-touch-icon" href="icon-admin.png"><link rel="icon" href="icon-admin.png"><link rel="manifest" href="manifest-admin.json">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="BAR TUV מנהל">
 <meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#000000">
@@ -9,9 +10,13 @@
 <body><iframe id="app" title="BAR TUV"></iframe>
 <script src="push.js"></script>
 <script>
-// הקישור נלקח אוטומטית מ-index.html, אין צורך לערוך
+// הקישור נלקח אוטומטית מ-index.html, אין צורך לערוך. נשמר במכשיר כדי לפתוח מיד
+var app=document.getElementById("app"),saved="";
+try{saved=localStorage.getItem("bt_admin_url")||""}catch(e){}
+if(saved)app.src=saved;
 fetch("index.html",{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){
-  var url=t.match(/APP_URL = "([^"]+)"/)[1];
-  document.getElementById("app").src=url+"?admin=1";
+  var url=t.match(/APP_URL = "([^"]+)"/)[1]+"?admin=1";
+  try{localStorage.setItem("bt_admin_url",url)}catch(e){}
+  if(url!==saved)app.src=url;
 });
 </script></body></html>
