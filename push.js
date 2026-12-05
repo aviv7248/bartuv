@@ -50,6 +50,7 @@
     try { host = new URL(e.origin).hostname; } catch (x) {}
     if (!/\.googleusercontent\.com$/.test(host)) return;
     var d = e.data;
+    if (d && d.bartuv === "reload") { location.reload(); return; } // גרסה חדשה של האפליקציה
     if (!d || d.bartuv !== "login") return;
     if (d.emp) tags.emp = String(d.emp).slice(0, 60);
     if (d.admin) tags.admin = "1";
